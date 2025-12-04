@@ -98,6 +98,9 @@ Start the server
 ```bash
   npm start
 ```
+```Note: (IF YOU GET ANY ERROR USE DOCKER TO RUN THE REDISFILE )
+    docker run -d --name redis -p 6379:6379 redis
+```
 
 Go to the Client directory
 
