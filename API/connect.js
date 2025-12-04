@@ -8,7 +8,7 @@ export const db = mysql.createPool({
   database: process.env.DB_NAME || "mydevify_social",
 });
 
-// Optional: log pool errors
+// More error handling for the pool
 db.on("error", (err) => {
   console.error("MySQL pool error:", err);
 });
