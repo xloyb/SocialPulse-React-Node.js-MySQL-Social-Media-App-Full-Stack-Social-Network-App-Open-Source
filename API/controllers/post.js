@@ -54,13 +54,16 @@ export const getPosts = async(req, res) => {
     const values =
       userId !== "undefined" ? [userId] : [userInfo.id, userInfo.id];
 
-      db.query(q, values, (err, data) => {
-        if (err) return res.status(500).json(err);
-        return res.status(200).json(data);
-      });
-
-       await redisClient.set(redisKey, JSON.stringify(data), { EX: 60 }); // expires in 60s
-          return res.status(200).json(data);
+      //more good approach to resolve errors with async functionality
+      db.query(q, values, async (err, data) => {
+  if (err) return res.status(500).json(err);
+  try {
+    await redisClient.set(redisKey, JSON.stringify(data), { EX: 60 });
+  } catch (e) {
+    console.error("Failed to set cache:", e);
+  }
+  return res.status(200).json(data);
+});
   });
 };
 
